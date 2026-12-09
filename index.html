@@ -86,7 +86,7 @@
       productName: "GLOOPLAND",
       productVersion: "1.0.0",
       // limite la finesse de l'image pour rester fluide sur les petits téléphones
-      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, /Mobi|Android/i.test(navigator.userAgent) ? 1.5 : 2)
     };
     var chargement = document.querySelector("#chargement");
     var rempli = document.querySelector("#rempli");
