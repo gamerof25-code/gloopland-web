@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1d3fb8">
+  <title>GLOOPLAND</title>
+  <!-- Page web de GLOOPLAND (09/12/2026) : jeu en PORTRAIT, plein écran sur téléphone, colonne centrée sur ordinateur -->
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #13246e;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    #cadre {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      height: 100%;
+      /* sur ordinateur : forme de téléphone ; sur téléphone : tout l'écran */
+      width: min(100vw, calc(100vh * 9 / 18));
+      background: #fbf8ef;
+    }
+    #jeu {
+      width: 100%;
+      height: 100%;
+      display: block;
+      outline: none;
+    }
+    #chargement {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      background: #1d3fb8;
+      color: #fff;
+      font: bold 34px system-ui, sans-serif;
+      letter-spacing: 2px;
+    }
+    #barre {
+      width: 60%;
+      height: 14px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .25);
+      overflow: hidden;
+    }
+    #rempli {
+      width: 0;
+      height: 100%;
+      background: #8ee34a;
+      transition: width .2s;
+    }
+    #message {
+      font: 16px system-ui, sans-serif;
+      letter-spacing: 0;
+      opacity: .8;
+      text-align: center;
+      padding: 0 20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="cadre">
+    <canvas id="jeu" tabindex="-1"></canvas>
+    <div id="chargement">
+      <div>GLOOPLAND</div>
+      <div id="barre"><div id="rempli"></div></div>
+      <div id="message">Loading… / Chargement…</div>
+    </div>
+  </div>
+  <script>
+    var configuration = {
+      dataUrl: "Build/web.data.unityweb",
+      frameworkUrl: "Build/web.framework.js.unityweb",
+      codeUrl: "Build/web.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Gloopland",
+      productName: "GLOOPLAND",
+      productVersion: "1.0.0",
+      // limite la finesse de l'image pour rester fluide sur les petits téléphones
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+    };
+    var chargement = document.querySelector("#chargement");
+    var rempli = document.querySelector("#rempli");
+    var message = document.querySelector("#message");
+    var script = document.createElement("script");
+    script.src = "Build/web.loader.js";
+    script.onload = function () {
+      createUnityInstance(document.querySelector("#jeu"), configuration, function (avancement) {
+        rempli.style.width = (100 * avancement) + "%";
+      }).then(function () {
+        chargement.style.display = "none";
+      }).catch(function (erreur) {
+        message.textContent = "Sorry, this browser can't run the game. / Ce navigateur ne peut pas lancer le jeu.";
+        console.error(erreur);
+      });
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
